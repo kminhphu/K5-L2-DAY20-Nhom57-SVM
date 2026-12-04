@@ -1,4 +1,4 @@
-# Guideline v0 · Nhóm 37 · Road v2.0 · Ngày 04/12/2026
+# Guideline v0 · Nhóm 57 · Road v2.0 · Ngày 04/12/2026
 
 > Tối đa một trang. Xuất PDF khi nộp (`guideline_v0.pdf`). Chỉ gán phần tử đường, tuyệt đối không gán xe, người.
 
