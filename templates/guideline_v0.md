@@ -4,30 +4,33 @@
 
 ## 1. Lớp cốt lõi (5 lớp) và lý do
 
-Dùng 5 lớp đã chọn dưới đây xuyên suốt cả hai vòng gắn nhãn trên các clip của nhóm (đại diện cho hạ tầng giao thông hỗn hợp đặc trưng tại Việt Nam):
+Dùng 5 lớp này cho cả hai vòng trên 7 clip phải nộp: overlap clip_086 (đêm, đường ướt); riêng 023, 052, 083, 092, 126, 226.
 
 | Lớp | Kiểu | Thuộc tính bắt buộc | Vì sao chọn (theo clip của nhóm) |
 |---|---|---|---|
-| `drivable` | Polygon | `surface_type`, `occluded` | Xác định không gian di chuyển cốt lõi trên các tuyến đường Việt Nam thường thiếu vạch kẻ hoặc bị xe máy lấn chiếm. |
-| `lane` | Polyline | `line_type`, `color`, `occluded` | Phân chia luồng di chuyển cơ bản, bao gồm cả vạch sơn trắng/vàng kẻ sát mép vỉa hè để giới hạn phần đường xe chạy. |
-| `road_curb` | Polyline | `curb_type`, `occluded` | Chỉ dùng làm ranh giới vật lý ngăn cách lòng đường và vỉa hè tại các đoạn **không có** vạch sơn trắng/vàng kẻ sát mép. |
-| `traffic_light` | BBox | `color`, `bulb_type`, `occluded` | Yếu tố điều tiết giao thông trọng yếu tại các nút giao trong clip, có trạng thái biến đổi động theo thời gian. |
-| `crosswalk` | Polygon | `marking_state`, `occluded` | Điểm giao cắt phổ biến trước các nút giao, dễ bị che khuất bởi dòng phương tiện dừng chờ đèn đỏ. |
+| lane | polyline | position, style, color, kind | Lớp chính của overlap clip_086; đo kappa/α trên lane.style, lane.color |
+| road_curb | polyline | — | Có ở cả 7 clip, kể cả clip_086; lớp chính của clip_126, 226 |
+| drivable | polygon | area_type | Mặt đường thấy ở 50/50 frame clip_086; cho F1 trên overlap |
+| traffic_light | rectangle | color, type | Lớp chính của clip_023, 052, 092; kiểm flicker màu đèn (QC trên clip riêng, clip_086 không có đèn) |
+| traffic_sign | rectangle | group | Lớp chính của clip_083, 092; đo kappa trên traffic_sign.group |
+
+Không gán: crosswalk, stop_line, road_arrow, road_text (không có thuộc tính đo kappa, không phải lớp chính của clip nào được phân); xe, người; chữ, logo in trên hình.
+
+**Hình học chung.** Hộp ôm sát phần nhìn thấy (IoU ≥ 0,5 so với team-gold). Polyline đặt ở tim vạch, ≥ 2 điểm, lệch ≤ 5 px. `drivable`: một polygon cho mặt đường làn xe đang chạy (`direct`), một polygon cho làn bên cạnh cùng chiều (`alternative`); vẽ cả phần bị xe che và phần có vạch qua đường, **không khoét lỗ** quanh xe; vẽ keyframe mỗi 5 frame rồi nội suy, sửa frame lệch > 10 px. Không gán vật có cạnh ngắn < 10 px (hộp) hoặc polyline dài < 40 px.
 
 ## 2. Năm quy tắc quan trọng nhất cho video
 
-1. **ID ổn định:** `[R-TRK-01]` Khi một phần tử đường (`lane`, `road_curb`, `crosswalk`, `traffic_light`) xuất hiện liên tục qua các frame trong cùng một clip, thì `track_id` của đối tượng đó phải giữ nguyên không đổi từ lúc xuất hiện đến khi biến mất hoàn toàn, đạt tỷ lệ giữ ID chính xác 100% (không nhảy ID khi camera rung lắc).
+Khuôn: `[R-<NHÓM>-<số>] Khi <kịch bản>, thì <lớp | thuộc tính | hình học> phải <hành vi>, đạt <tiêu chí đo được>.`
 
-2. **Khi bị che:** `[R-TRK-02]` Khi phương tiện (xe máy, ô tô, xe buýt) hoặc người đi bộ che khuất từ 30% đến 90% diện tích/chiều dài phần tử đường, thì hình học phải được nội suy nối liền phần bị che dựa trên ngữ cảnh mặt đường và bật thuộc tính `occluded = true`, đạt sai số vị trí đường nội suy dưới 5 pixels so với thực tế.
+1. **ID ổn định.** `[R-TRK-1]` Khi một phần tử còn nhìn thấy trong khung hình, thì track của nó phải giữ một ID từ frame đầu đến frame cuối; nét đứt của cùng một vạch làn là **một** polyline nối qua khoảng trống, đạt 0 ID switch mỗi track (QCV-21). Dương: clip_086 f__ · Âm: clip_086 f__ · Nguồn: Road v2.0 §… · v0.
+2. **Khi bị che.** `[R-TRK-2]` Khi phần tử bị xe hoặc người che một phần, thì vẫn vẽ phần nhìn thấy (lane, road_curb nối qua chỗ che nếu hai đầu cùng một đường) và bật `occluded`; khi bị che hoàn toàn ≤ 5 frame (1 s), thì đặt `outside` các frame đó và giữ ID cũ khi hiện lại, đạt 0 track mới cho lần che ≤ 5 frame. Dương: clip_086 f__ · Âm: f__ · Nguồn: Road v2.0 §… · v0.
+3. **Kết thúc track.** `[R-TRK-3]` Khi phần tử ra khỏi khung hình, nhỏ dưới ngưỡng ở mục 1, hoặc bị che hoàn toàn > 5 frame, thì track phải kết thúc (`outside`) tại frame đầu tiên thoả điều kiện, đạt lệch ≤ 1 frame giữa các annotator (QCV-24). Dương: f__ · Âm: f__ · Nguồn: Road v2.0 §… · v0.
+4. **Bắt đầu track mới.** `[R-TRK-4]` Khi một phần tử mới lần đầu đạt ngưỡng kích thước ở mục 1, hoặc phần tử cũ quay lại sau > 5 frame bị che, thì phải mở track mới tại frame đầu tiên đạt ngưỡng; nhiều biển trên một cột là mỗi biển một track, đạt lệch ≤ 1 frame giữa các annotator. Dương: clip_092 f__ · Âm: f__ · Nguồn: Road v2.0 §… · v0.
+5. **Thuộc tính đổi theo thời gian.** `[R-LIGHT-1]` Khi đèn đổi màu thật, thì `traffic_light.color` phải đổi đúng frame đầu tiên thấy màu mới và giữ màu đó ≥ 3 frame; đèn lóa, bị che hoặc không đọc được màu ghi `unknown`; thuộc tính tĩnh (`lane.style`, `lane.color`, `traffic_sign.group`, `drivable.area_type`) giữ nguyên suốt track trừ khi vạch đổi kiểu thật, đạt 0 flicker (QCV-22) và kappa ≥ 0,8. Dương: clip_052 f__ · Âm: f__ · Nguồn: Road v2.0 §… · v0.
 
-3. **Khi nào kết thúc một track:** `[R-TRK-03]` Khi phần tử đường đi ra khỏi khung hình (out-of-view) hoặc bị che khuất hoàn toàn (>90% diện tích/chiều dài) trong hơn 15 frame liên tiếp mà không thể nội suy chính xác, thì track hiện tại phải được đánh dấu kết thúc (`end_track`) ở frame cuối cùng còn nhìn thấy rõ, đạt độ trễ kết thúc không quá 1 frame.
+## 3. Ca chưa rõ (để ngỏ, đã ghi vào edge_cases.csv)
 
-4. **Khi nào bắt đầu track mới (và ranh giới mép đường):** `[R-LANE-01]` Khi ranh giới giữa lòng đường và vỉa hè có kẻ sẵn vạch sơn trắng/vàng, thì phải gán lớp `lane` theo vạch sơn và **không** vẽ đè `road_curb`; chỉ khởi tạo track `road_curb` mới tại các đoạn đường không có vạch sơn sát mép (hoặc khi phần tử mới đi vào khung hình >20 pixels), đạt độ chính xác phân tách 100% giữa `lane` và `road_curb`.
-
-5. **Thuộc tính đổi theo thời gian:** `[R-LIGHT-01]` Khi đèn giao thông (`traffic_light`) chuyển màu hoặc vạch kẻ đường (`lane`) thay đổi tính chất từ nét đứt sang nét liền dọc theo chiều di chuyển, thì thuộc tính `color` hoặc `line_type` phải được cập nhật ngay tại frame xảy ra sự chuyển đổi trong khi vẫn giữ nguyên `track_id`, đạt độ chính xác chuyển trạng thái đúng ngay tại frame biến đổi (±1 frame).
-
-## 3. Ca chưa rõ (để ngỏ, ghi vào `edge_cases.csv`)
-
-- **Vạch sơn sát mép bị mờ đứt đoạn ngắn:** Khi vạch trắng/vàng sát vỉa hè bị bong tróc hoặc mờ một đoạn ngắn (2–3m) rồi lại tiếp tục, chưa rõ nên nội suy nối liền track `lane` (`occluded/faded`) hay ngắt `lane` để chèn một đoạn `road_curb` ngắn ở giữa.
-- **Vùng `drivable` tại hẻm nhỏ / vỉa hè thấp:** Xe máy tại Việt Nam thường xuyên leo lên vỉa hè vát thấp hoặc đi vào ngõ nhỏ không có `road_curb` rõ ràng; cần thống nhất ranh giới polygon `drivable` có bao gồm phần lề đường bằng phẳng hay không.
-- **Dải phân cách mềm (cọc tiêu nhựa / rào chắn di động):** Khi rào chắn công trình hoặc cọc tiêu di động đặt giữa đường làm thu hẹp lòng đường tạm thời, chưa rõ nên cắt vùng `drivable` né vật cản hay vẽ trùm qua và gắn cờ `occluded`.
+- EC-01 · clip_086 · f00–f49: đường ướt ban đêm, ánh đèn phản chiếu trông giống vạch → có gán `lane` ở đoạn không chắc là vạch sơn không?
+- EC-02 · clip_092 · f33: hai biển chung một cột (biển tròn đỏ trên, biển xanh dưới) → biển dưới là `mandatory` hay `supplementary`?
+- EC-03 · clip_086 · f00–f49: vạch nét đứt mờ bị xe máy che liên tục → nối thành một polyline hay cắt thành từng đoạn?
+- EC-04 · clip_086 · f00–f49: lề đường có xe máy đỗ kín → mép `drivable` theo mép vỉa hè hay theo hàng xe đỗ?
