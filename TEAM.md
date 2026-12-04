@@ -7,9 +7,9 @@
 
 | Tài khoản GitHub | Vai vòng 1 → vòng 2 | Phần việc hoặc tệp phụ trách |
 |---|---|---|
-| `kminhphu` | Data Lead và Annotator 1 (bí danh CVAT: `minhphu`) → Kiểm chéo clip của Annotator 2 (`clip_083`, `clip_092`) & quản lý nộp bài | Kiểm `session.md`, tạo Project & 9 task CVAT, `clip_metadata.csv`; gán độc lập `clip_086` (`v0`/`v1`, thử `f00`), gán riêng `clip_023` & `clip_052`; Slide 2; commit & push repo |
-| `bayvai20kg` | Annotator 2 (bí danh CVAT: `bayvai`) → Kiểm chéo clip của Annotator 3 (`clip_126`, `clip_226`) | Gán độc lập `clip_086` (`v0`/`v1`, thử `f25`), gán riêng `clip_083` & `clip_092`; review pre-label Task 2 trên `clip_092` (`prelabel/`) |
-| `giappd-ai` | Annotator 3 (bí danh CVAT: `giappd`) → Kiểm chéo clip của Annotator 1 (`clip_023`, `clip_052`) | Gán độc lập `clip_086` (`v0`/`v1`, thử `f49`), gán riêng `clip_126` & `clip_226`; Slide 5 |
+| `kminhphu` | Data Lead và Annotator 1 (bí danh CVAT: `phu`) → Kiểm chéo clip của Annotator 2 (`clip_083`, `clip_092`) & quản lý nộp bài | Kiểm `session.md`, tạo Project & 9 task CVAT, `clip_metadata.csv`; gán độc lập `clip_086` (`v0`/`v1`, thử `f00`), gán riêng `clip_023` & `clip_052`; Slide 2; commit & push repo |
+| `bayvai20kg` | Annotator 2 (bí danh CVAT: `khang`) → Kiểm chéo clip của Annotator 3 (`clip_126`, `clip_226`) | Gán độc lập `clip_086` (`v0`/`v1`, thử `f25`), gán riêng `clip_083` & `clip_092`; review pre-label Task 2 trên `clip_023` (`prelabel/`) |
+| `giappd-ai` | Annotator 3 (bí danh CVAT: `giap`) → Kiểm chéo clip của Annotator 1 (`clip_023`, `clip_052`) | Gán độc lập `clip_086` (`v0`/`v1`, thử `f49`), gán riêng `clip_126` & `clip_226`; Slide 5 |
 | `kieubac2006-sudo` | Reviewer / QA → Guideline Owner | Chạy `selftest.py`, `prelabel_acceptance` (`prelabel_report.md`), `check_tracks`, `iaa_video` (`iaa_report.md`), phân xử `N57_clip_086_team-gold.xml`, lập `qc2_sheet.csv` (63 nhãn: 9 × 7 clip), `gold_compare` (`gold_report.md`), `scrub` & `session verify`; Slide 3 |
 | `Russia-phanng` | Guideline Owner → Reviewer / QA | Soạn & cập nhật `guideline_v0.pdf` / `guideline_v1.pdf`, tổng hợp `edge_cases.csv` (≥ 5 ca), gửi ≥ 3 CR (`cr_ids.txt` / `cr_form.csv`), `changelog.md`, hỗ trợ kiểm mẫu QC & viết `decision.md`, `exit_ticket_retro.md`; Slide 1 & 4 (`present.pdf`) |
 

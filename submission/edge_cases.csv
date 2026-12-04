@@ -1,0 +1,8 @@
+ec_id,clip,frame,description,choices,triage,rule_id,cr_id,status
+EC-01,clip_086,f00-f49,"Ban đêm, mặt đường bóng (không mưa), ánh đèn phản chiếu trông giống vạch sơn",gán lane | không gán,C,R-TRK-4,,mở
+EC-02,clip_092,f33,"Hai biển chung một cột (biển tròn đỏ trên, biển xanh dưới); biển dưới thuộc nhóm nào",mandatory | supplementary,B,R-TRK-4,,mở
+EC-03,clip_086,f00-f49,"Vạch nét đứt mờ bị xe máy che liên tục",một polyline nối qua chỗ che | cắt thành từng đoạn,B,R-TRK-1,,mở
+EC-04,clip_086,f00-f49,"Lề đường có xe máy đỗ kín; mép drivable đặt ở đâu",theo mép vỉa hè | theo hàng xe đỗ,B,R-TRK-2,,mở
+EC-05,clip_086,f00-f06;f15-f22;f31-f35;f39-f49,"lane.style: phu ghi dashed trên 4 track (31 track-frame), giap/khang ghi solid; kappa 0,00, α −0,145",solid | dashed,B,R-LIGHT-1,CR-01,đã áp dụng v1
+EC-06,clip_086,f00-f49,"road_curb bên phải: phu giữ 1 track 50 frame (38 frame occluded), giap/khang tách 5 track; F1 0,80–0,81, ID switch 7–9",một track bật occluded | track mới cho mỗi đoạn mép vỉa,B,R-TRK-2,CR-02,đã áp dụng v1
+EC-07,clip_086,f00-f12,"drivable làn bên trái (x ≈ 173–313): khang/phu vẽ polygon riêng ghi direct, giap không vẽ; F1 drivable 0,74 ở cặp có giap",direct | alternative | không vẽ,B,R-AREA-1,CR-03,đã áp dụng v1

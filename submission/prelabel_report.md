@@ -1,8 +1,8 @@
 # Báo cáo pre-label
 
 - Model: Mask2Former + Grounding DINO
-- Pre-label: clip_023_model.xml (9 track)
-- Đã sửa: clip_023_team-gold.xml (6 track)
+- Pre-label: N57_clip_023_model.xml (9 track)
+- Đã sửa: N57_clip_023_review.xml (6 track)
 - Đã review: 9/9 track pre-label
 
 | Accept | Edit | Delete | Missed |
