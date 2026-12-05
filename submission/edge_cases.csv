@@ -6,3 +6,4 @@ EC-04,clip_086,f00-f49,"Lề đường có xe máy đỗ kín; mép drivable đ�
 EC-05,clip_086,f00-f06;f15-f22;f31-f35;f39-f49,"lane.style: phu ghi dashed trên 4 track (31 track-frame), giap/khang ghi solid; kappa 0,00, α −0,145",solid | dashed,B,R-LIGHT-1,CR-01,đã áp dụng v1
 EC-06,clip_086,f00-f49,"road_curb bên phải: phu giữ 1 track 50 frame (38 frame occluded), giap/khang tách 5 track; F1 0,80–0,81, ID switch 7–9",một track bật occluded | track mới cho mỗi đoạn mép vỉa,B,R-TRK-2,CR-02,đã áp dụng v1
 EC-07,clip_086,f00-f12,"drivable làn bên trái (x ≈ 173–313): khang/phu vẽ polygon riêng ghi direct, giap không vẽ; F1 drivable 0,74 ở cặp có giap",direct | alternative | không vẽ,B,R-AREA-1,CR-03,đã áp dụng v1
+EC-08,clip_086,f39-f48,"traffic_sign (x ≈ 957–980, box ~23×14 px, ban đêm): v0 cả 3 ghi other, v1 cả 3 đổi sang information không qua CR; team-gold giữ other theo ví dụ Dương của R-LIGHT-1; kappa traffic_sign.group so gold 0,00 (10 cặp)",other | information,B,R-LIGHT-1,,mở
